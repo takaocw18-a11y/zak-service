@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zak Service</title>
+<!-- Tailwind CDN pour le style rapide -->
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<style>
+    body {
+        background-color: #000; /* Fond noir */
+        color: #fff; /* Texte blanc */
+        font-family: 'Arial', sans-serif;
+    }
+    .brand {
+        color: #3B82F6; /* Bleu pour le nom */
+        font-weight: bold;
+        font-size: 1.5rem;
+    }
+</style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen">
+
+<!-- Image d'accueil -->
+<div id="welcome-screen" class="flex flex-col items-center justify-center w-full h-screen">
+    <img src="https://media.discordapp.net/attachments/1404469897009823754/1405648362086076538/14BCEC78-AF2D-4F67-BACA-7D481B37495E.png?ex=68a0404d&is=689eeecd&hm=9c391bcfa3f16db5eb4144f0e0b091d95b6bfba318103210684488686ec5ba6f&=&format=webp&quality=lossless&width=752&height=752" alt="Zak Service" class="w-64 h-64 mb-4">
+    <button id="enter-btn" class="bg-blue-500 text-white px-6 py-2 rounded hover:bg-blue-600 transition">Entrer</button>
+</div>
+
+<!-- Page principale (infos système) -->
+<div id="main-content" class="hidden w-full p-6 max-w-2xl">
+    <!-- Nom en haut à gauche -->
+    <div class="brand mb-6">Zak Service</div>
+    <h1 class="text-2xl mb-4">Informations de votre système :</h1>
+    <ul id="info" class="space-y-2 text-white text-lg"></ul>
+</div>
+
+<script>
+// Gestion du bouton "Entrer"
+const welcome = document.getElementById('welcome-screen');
+const main = document.getElementById('main-content');
+document.getElementById('enter-btn').addEventListener('click', () => {
+    welcome.style.display = 'none';
+    main.classList.remove('hidden');
+});
+
+// Récupération des infos système
+const info = document.getElementById('info');
+const infos = {
+    "Navigateur": navigator.userAgent,
+    "Plateforme": navigator.platform,
+    "Langue": navigator.language,
+    "Cookies activés": navigator.cookieEnabled,
+    "Résolution écran": `${screen.width}x${screen.height}`,
+    "Profondeur couleur": screen.colorDepth
+};
+
+for (const key in infos) {
+    const li = document.createElement('li');
+    li.textContent = `${key} : ${infos[key]}`;
+    info.appendChild(li);
+}
+</script>
+</body>
+</html>
